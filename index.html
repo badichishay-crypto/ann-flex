@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חוג הגמישות של אן ועומר</title>
-<meta name="description" content="יום שישי, 1.1.2027, בשעה 14:00, בדשא בבית פרנקפורט, הדר יוסף, תל אביב. 10 ש״ח למשתתפת.">
+<meta name="description" content="כל יום שישי בשעה 14:00, בדשא בבית פרנקפורט, הדר יוסף, תל אביב. 10 ש״ח למשתתפת.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="חוג הגמישות של אן ועומר"><meta property="og:description" content="יום שישי, 1.1.2027, בשעה 14:00, בדשא בבית פרנקפורט, הדר יוסף, תל אביב. 10 ש״ח למשתתפת."><meta property="og:url" content="https://badichishay-crypto.github.io/ann-flex/"><meta property="og:type" content="website"><meta property="og:image" content="https://badichishay-crypto.github.io/ann-flex/invite.png?v=4"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
+<meta property="og:title" content="חוג הגמישות של אן ועומר"><meta property="og:description" content="כל יום שישי בשעה 14:00, בדשא בבית פרנקפורט, הדר יוסף, תל אביב. 10 ש״ח למשתתפת."><meta property="og:url" content="https://badichishay-crypto.github.io/ann-flex/"><meta property="og:type" content="website"><meta property="og:image" content="https://badichishay-crypto.github.io/ann-flex/invite.png?v=5"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#ff6f9f">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -44,7 +44,7 @@ input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;pad
 <p style="font-size:20px">מותחות, זזות עם מוזיקה ולומדות תרגיל גמישות ביחד. אן, בת 8, וחברה שלה עומר ה׳ מעבירות את החוג לבנות.</p>
 <div class="row"><a class="btn" href="#signup">להרשמה</a><a class="btn alt" href="#try">לנסות תרגיל עכשיו</a></div></div>
 <svg id="hero" viewBox="0 0 300 236" role="img" aria-label="ילדה בשפגט עם סרט התעמלות"></svg></div></header>
-<section class="facts band" aria-label="פרטי החוג"><div class="in"><div>יום שישי<div class="big">1 בינואר 2027</div></div><div>מתחילות בשעה<div class="big">14:00</div></div><div>מחיר למשתתפת<div class="big">10 ש״ח</div></div><div>איפה? בדשא של<div class="big">בית פרנקפורט</div><a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%91%D7%99%D7%AA%20%D7%A4%D7%A8%D7%A0%D7%A7%D7%A4%D7%95%D7%A8%D7%98%20%D7%94%D7%93%D7%A8%20%D7%99%D7%95%D7%A1%D7%A3%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91" target="_blank" rel="noopener" style="color:inherit;font-weight:600;display:inline-block;padding-block:6px">הדר יוסף, תל אביב (מפה)</a></div></div></section>
+<section class="facts band" aria-label="פרטי החוג"><div class="in"><div>כל יום שישי בשעה<div class="big">14:00</div></div><div>השיעור הבא<div class="big" id="next">יום שישי</div></div><div>מחיר למשתתפת<div class="big">10 ש״ח</div></div><div>איפה? בדשא של<div class="big">בית פרנקפורט</div><a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%91%D7%99%D7%AA%20%D7%A4%D7%A8%D7%A0%D7%A7%D7%A4%D7%95%D7%A8%D7%98%20%D7%94%D7%93%D7%A8%20%D7%99%D7%95%D7%A1%D7%A3%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91" target="_blank" rel="noopener" style="color:inherit;font-weight:600;display:inline-block;padding-block:6px">הדר יוסף, תל אביב (מפה)</a></div></div></section>
 <section class="reg band" id="signup"><div class="in two top"><form id="f" novalidate><h2>הרשמה</h2>
 <label>שם הילדה (או הילדות)<input id="kid" autocomplete="off"></label>
 <div class="pair"><label>גיל<input id="age" inputmode="numeric" autocomplete="off"></label><label>שם ההורה<input id="parent" autocomplete="name"></label></div>
@@ -66,6 +66,14 @@ input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;pad
 // PHONE: organiser's number in international digits, e.g. 9725XXXXXXXX. Empty = sender picks the chat.
 const PHONE='972507934695',URL_=location.protocol.startsWith('http')?location.origin+location.pathname:'';
 const $=i=>document.getElementById(i);
+// Class is every Friday 14:00 Israel time; from 15:00 the page moves on to the next one.
+// Cancelled Fridays go here as 'YYYY-MM-DD'.
+const SKIP=[];
+const nextClass=()=>{const n={};for(const x of new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()))n[x.type]=+x.value;
+const d=new Date(Date.UTC(n.year,n.month-1,n.day));let add=(5-d.getUTCDay()+7)%7;if(!add&&n.hour>=15)add=7;d.setUTCDate(d.getUTCDate()+add);
+while(SKIP.includes(d.toISOString().slice(0,10))){d.setUTCDate(d.getUTCDate()+7);add+=7}
+const day=new Intl.DateTimeFormat('he',{timeZone:'UTC',day:'numeric',month:'long'}).format(d);
+return{num:d.getUTCDate()+'.'+(d.getUTCMonth()+1)+'.'+d.getUTCFullYear(),label:add?day:'היום, '+day}};
 // joints: hd head, n neck, s mid-spine, h hip, e/a elbows+hands, k/f knees+feet
 const P=o=>({...o});
 const stand={k1:[138,172],f1:[130,212],k2:[162,172],f2:[170,212],h:[150,132]};
@@ -114,15 +122,15 @@ ph=Math.PI;pose();ui();
 $('cn').onclick=async()=>{try{await navigator.clipboard.writeText('0507934695');$('pm').textContent='המספר הועתק.'}catch(e){$('pm').textContent='לא הצלחנו להעתיק. לחצו לחיצה ארוכה על המספר.'}};
 // sign-up and sharing
 const val=k=>$(k).value.trim(),wa=(t,p='')=>`https://wa.me/${p}?text=${encodeURIComponent(t)}`;
-const text=()=>['היי, אשמח לרשום לחוג הגמישות של אן ועומר ביום שישי 1.1.2027 בשעה 14:00','שם: '+val('kid'),val('age')&&'גיל: '+val('age'),'הורה: '+val('parent'),'אשמח לאישור שהמקום שמור'].filter(Boolean).join('\n');
-const upd=()=>{$('wa').href=wa(text(),PHONE)};
+const text=()=>['היי, אשמח לרשום לחוג הגמישות של אן ועומר ביום שישי '+nextClass().num+' בשעה 14:00','שם: '+val('kid'),val('age')&&'גיל: '+val('age'),'הורה: '+val('parent'),'אשמח לאישור שהמקום שמור'].filter(Boolean).join('\n');
+const upd=()=>{$('next').textContent=nextClass().label;$('wa').href=wa(text(),PHONE)};
 $('f').addEventListener('input',upd);$('f').onsubmit=e=>e.preventDefault();upd();
 const ok=()=>{const m=['kid','parent'].find(k=>!val(k));$('msg').textContent=m?(m=='kid'?'חסר שם הילדה':'חסר שם ההורה'):'';if(m)$(m).focus();return !m};
 $('wa').onclick=e=>{upd();if(!ok())e.preventDefault();else $('msg').textContent='נשאר רק ללחוץ על שליחה בוואטסאפ.'};
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='ההודעה הועתקה.'}catch(e){el.textContent=t}};
 $('cp').onclick=()=>ok()&&copy(text(),$('msg'));
-const inv='חוג הגמישות של אן ועומר, לבנות!\nיום שישי, 1.1.2027, בשעה 14:00\nבדשא בבית פרנקפורט, הדר יוסף, תל אביב\nמותחות, זזות עם מוזיקה ולומדות תרגיל גמישות\n10 ש״ח למשתתפת, אפשר בביט או בפייבוקס'+(URL_?'\nפרטים והרשמה: '+URL_:'');
-$('sw').href=wa(inv);$('sc').onclick=()=>copy(inv,$('sm'));
+const inv=()=>'חוג הגמישות של אן ועומר, לבנות!\nכל יום שישי בשעה 14:00\nהשיעור הבא: '+nextClass().num+'\nבדשא בבית פרנקפורט, הדר יוסף, תל אביב\nמותחות, זזות עם מוזיקה ולומדות תרגיל גמישות\n10 ש״ח למשתתפת, אפשר בביט או בפייבוקס'+(URL_?'\nפרטים והרשמה: '+URL_:'');
+const fresh=()=>{upd();$('sw').href=wa(inv())};fresh();$('sw').addEventListener('click',fresh);document.addEventListener('visibilitychange',fresh);$('sc').onclick=()=>copy(inv(),$('sm'));
 }</script>
 
 </body></html>

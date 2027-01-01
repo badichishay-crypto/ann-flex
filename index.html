@@ -53,7 +53,7 @@ input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;pad
 <p class="err" id="msg" role="status"></p></form>
 <div class="col"><h2>איך נרשמים</h2><p>ממלאים את הפרטים, לוחצים על הכפתור ושולחים את ההודעה שנפתחת בוואטסאפ. אפשר גם לכתוב ישירות למספר <bdi>050-793-4695</bdi>. ההרשמה תקפה אחרי שקיבלתם תשובה. הפרטים לא נשמרים בדף.</p>
 <div class="pay" id="pay"><h3>תשלום בביט או בפייבוקס</h3><p>10 ש״ח לשיעור, לכל משתתפת. כתבו בהערה את שם הילדה.</p><a class="btn" id="bit" href="https://www.bitpay.co.il/app/me/0DED91F5-180B-7AF0-19F4-7228ED1D8A4F2602" target="_blank" rel="noopener">לשלם בביט</a><p>בפייבוקס, או אם ביט לא נפתח, מעבירים למספר:</p><div class="big num" dir="ltr">050-793-4695</div><button type="button" class="btn alt" id="cn">להעתיק את המספר</button><p id="pm" role="status"></p></div>
-<div class="pay grp"><h3>קבוצת הוואטסאפ של החוג</h3><p>הצטרפו כדי לקבל עדכונים, תזכורות ושינויים בשיעורים.</p><a class="btn" id="grp" href="https://chat.whatsapp.com/GTC37MjVzCaGBmLKVes7sR" target="_blank" rel="noopener">להצטרף לקבוצה</a></div>
+<div class="pay grp"><h3>קבוצת הוואטסאפ של החוג</h3><p><b>יורד גשם? השיעור מתבטל, ונעדכן כאן בקבוצה.</b> הצטרפו כדי לקבל גם תזכורות ושינויים.</p><a class="btn" id="grp" href="https://chat.whatsapp.com/GTC37MjVzCaGBmLKVes7sR" target="_blank" rel="noopener">להצטרף לקבוצה</a></div>
 <h3>מה להביא</h3><ul><li>בגדים נוחים שאפשר להתמתח בהם</li><li>מזרן או מגבת גדולה</li><li>בקבוק מים</li><li>גומייה לשיער ארוך</li></ul></div></div></section>
 <section class="play band" id="try"><div class="in two"><div class="stage"><svg id="fig" viewBox="0 0 300 236" role="img" aria-label="הדגמת התרגיל"></svg></div>
 <div class="col"><h2>טעימה מהחוג</h2><div class="steps" id="steps"></div><div><h3 id="nm"></h3><p id="how" style="min-height:3.1em"></p></div>
@@ -129,7 +129,7 @@ const ok=()=>{const m=['kid','parent'].find(k=>!val(k));$('msg').textContent=m?(
 $('wa').onclick=e=>{upd();if(!ok())e.preventDefault();else $('msg').textContent='נשאר רק ללחוץ על שליחה בוואטסאפ.'};
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='ההודעה הועתקה.'}catch(e){el.textContent=t}};
 $('cp').onclick=()=>ok()&&copy(text(),$('msg'));
-const inv=()=>'חוג הגמישות של אן ועומר, לבנות בכיתות א׳ עד ג׳\nכל יום שישי, 14:00 עד 15:00\nהשיעור הבא: '+nextClass().num+'\nבדשא בבית פרנקפורט, הדר יוסף, תל אביב\nמותחות, זזות עם מוזיקה ולומדות תרגיל גמישות\n10 ש״ח לשיעור למשתתפת, אפשר בביט או בפייבוקס'+(URL_?'\nפרטים והרשמה: '+URL_:'');
+const inv=()=>'חוג הגמישות של אן ועומר, לבנות בכיתות א׳ עד ג׳\nכל יום שישי, 14:00 עד 15:00\nהשיעור הבא: '+nextClass().num+'\nבדשא בבית פרנקפורט, הדר יוסף, תל אביב\nמותחות, זזות עם מוזיקה ולומדות תרגיל גמישות\n10 ש״ח לשיעור למשתתפת, אפשר בביט או בפייבוקס\nבמקרה של גשם השיעור מתבטל ונעדכן בקבוצה'+(URL_?'\nפרטים והרשמה: '+URL_:'');
 const fresh=()=>{upd();$('sw').href=wa(inv())};fresh();$('sw').addEventListener('click',fresh);document.addEventListener('visibilitychange',fresh);$('sc').onclick=()=>copy(inv(),$('sm'));
 }</script>
 

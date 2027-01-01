@@ -32,13 +32,13 @@ svg{display:block;width:100%;height:auto}
 input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;padding:9px 14px;border:2px solid var(--pink);border-radius:14px;background:var(--field);color:var(--ink)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.reg .btn:not(.alt){background:#c2185b}
 .err{color:var(--err);font-weight:600;min-height:1.5em}ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
-.pay{background:var(--sun);color:var(--plum);border-radius:24px;padding:20px;display:grid;gap:10px}.pay .num{font-size:34px;text-align:right}.reg .pay .btn:not(.alt){background:var(--plum)}
+.pay{background:var(--sun);color:var(--plum);border-radius:24px;padding:20px;display:grid;gap:10px}.pay .num{font-size:34px;text-align:right}.grp{background:#0f8f88;color:#fff}.reg .pay .btn:not(.alt){background:var(--plum)}
 .share{background:var(--pink);color:var(--plum)}
 @media(max-width:620px){.two{grid-template-columns:minmax(0,1fr)}.facts .in{gap:12px 32px}.big{font-size:25px}}
 .dock{display:none}
 @media(max-width:620px){.hero{padding-top:20px}.hero .in{gap:0}.hero .copy{gap:8px;padding-bottom:8px}.hero .row{display:none}.hero svg{width:min(60%,230px);margin:auto}
 .facts.band{padding-block:14px}.facts .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
-.dock{display:block;position:sticky;bottom:0;z-index:2;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--plum)}.dock .btn{width:100%;background:var(--sun);color:var(--plum);font-size:19px}.reg .btn{width:100%}}
+.dock{display:flex;gap:10px;position:sticky;bottom:0;z-index:2;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--plum)}.dock .btn{flex:1 1 auto;padding-inline:14px;color:#fff}.dock .btn:not(.alt){flex-grow:3;background:var(--sun);color:var(--plum);font-size:19px}.reg .btn{width:100%}}
 </style></head><body>
 <header class="hero band"><div class="in two"><div class="copy"><h1>חוג הגמישות של אן&nbsp;ועומר</h1>
 <p style="font-size:20px">מותחות, זזות עם מוזיקה ולומדות תרגיל גמישות ביחד. אן, בת 8, וחברה שלה עומר ה׳ מעבירות את החוג לבנות.</p>
@@ -53,6 +53,7 @@ input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;pad
 <p class="err" id="msg" role="status"></p></form>
 <div class="col"><h2>איך נרשמים</h2><p>ממלאים את הפרטים, לוחצים על הכפתור ושולחים את ההודעה שנפתחת בוואטסאפ. אפשר גם לכתוב ישירות למספר <bdi>050-793-4695</bdi>. ההרשמה תקפה אחרי שקיבלתם תשובה. הפרטים לא נשמרים בדף.</p>
 <div class="pay" id="pay"><h3>תשלום בביט או בפייבוקס</h3><p>10 ש״ח לכל משתתפת. כתבו בהערה את שם הילדה.</p><a class="btn" id="bit" href="https://www.bitpay.co.il/app/me/0DED91F5-180B-7AF0-19F4-7228ED1D8A4F2602" target="_blank" rel="noopener">לשלם בביט</a><p>בפייבוקס, או אם ביט לא נפתח, מעבירים למספר:</p><div class="big num" dir="ltr">050-793-4695</div><button type="button" class="btn alt" id="cn">להעתיק את המספר</button><p id="pm" role="status"></p></div>
+<div class="pay grp"><h3>קבוצת הוואטסאפ של החוג</h3><p>הצטרפו כדי לקבל עדכונים, תזכורות ושינויים בשיעורים.</p><a class="btn" id="grp" href="https://chat.whatsapp.com/GTC37MjVzCaGBmLKVes7sR" target="_blank" rel="noopener">להצטרף לקבוצה</a></div>
 <h3>מה להביא</h3><ul><li>בגדים נוחים שאפשר להתמתח בהם</li><li>מזרן או מגבת גדולה</li><li>בקבוק מים</li><li>גומייה לשיער ארוך</li></ul></div></div></section>
 <section class="play band" id="try"><div class="in two"><div class="stage"><svg id="fig" viewBox="0 0 300 236" role="img" aria-label="הדגמת התרגיל"></svg></div>
 <div class="col"><h2>טעימה מהחוג</h2><div class="steps" id="steps"></div><div><h3 id="nm"></h3><p id="how" style="min-height:3.1em"></p></div>
@@ -60,7 +61,7 @@ input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;pad
 <div class="row"><button class="btn" id="go">להתחיל עם מוזיקה</button><button class="btn alt" id="mus" aria-pressed="true">מוזיקה פועלת</button></div>
 <p>מתחילות בחימום קצר, נמתחות לאט ונושמות. אם כואב, עוצרות.</p></div></div></section>
 <footer class="share band"><div class="in two"><div class="col"><h2>מכירים עוד מישהי שתרצה לבוא?</h2><p>שלחו את ההזמנה להורים מהכיתה או מהשכונה.</p></div>
-<div class="col"><div class="row"><a class="btn" id="sw" target="_blank" rel="noopener">לשתף בוואטסאפ</a><button class="btn alt" id="sc">להעתיק הזמנה</button></div><p id="sm" role="status"></p></div></div></footer><nav class="dock"><a class="btn" href="#signup">להרשמה, 10 ש״ח</a></nav>
+<div class="col"><div class="row"><a class="btn" id="sw" target="_blank" rel="noopener">לשתף בוואטסאפ</a><button class="btn alt" id="sc">להעתיק הזמנה</button></div><p id="sm" role="status"></p></div></div></footer><nav class="dock"><a class="btn" href="#signup">להרשמה, 10 ש״ח</a><a class="btn alt" href="https://chat.whatsapp.com/GTC37MjVzCaGBmLKVes7sR" target="_blank" rel="noopener">לקבוצה</a></nav>
 <script>{
 // PHONE: organiser's number in international digits, e.g. 9725XXXXXXXX. Empty = sender picks the chat.
 const PHONE='972507934695',URL_=location.protocol.startsWith('http')?location.origin+location.pathname:'';

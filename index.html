@@ -32,6 +32,7 @@ svg{display:block;width:100%;height:auto}
 input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;padding:9px 14px;border:2px solid var(--pink);border-radius:14px;background:var(--field);color:var(--ink)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.reg .btn:not(.alt){background:#c2185b}
 .err{color:var(--err);font-weight:600;min-height:1.5em}ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.pay{background:var(--sun);color:var(--plum);border-radius:24px;padding:20px;display:grid;gap:10px}.pay .num{font-size:34px;text-align:right}.reg .pay .btn{background:var(--plum)}
 .share{background:var(--pink);color:var(--plum)}
 @media(max-width:620px){.two{grid-template-columns:minmax(0,1fr)}.facts .in{gap:12px 32px}.big{font-size:25px}}
 .dock{display:none}
@@ -43,7 +44,7 @@ input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;pad
 <p style="font-size:20px">מותחות, זזות עם מוזיקה ולומדות תרגיל גמישות ביחד. אן, בת 8, וחברה שלה עומר ה׳ מעבירות את החוג לבנות.</p>
 <div class="row"><a class="btn" href="#signup">להרשמה</a><a class="btn alt" href="#try">לנסות תרגיל עכשיו</a></div></div>
 <svg id="hero" viewBox="0 0 300 236" role="img" aria-label="ילדה בשפגט עם סרט התעמלות"></svg></div></header>
-<section class="facts band" aria-label="פרטי החוג"><div class="in"><div>יום שישי הקרוב<div class="big">1 בינואר 2027</div></div><div>מתחילות בשעה<div class="big">14:00</div></div><div>מחיר למשתתפת<div class="big">10 ש״ח</div></div><div>איפה? בדשא של<div class="big">בית פרנקפורט</div><a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%91%D7%99%D7%AA%20%D7%A4%D7%A8%D7%A0%D7%A7%D7%A4%D7%95%D7%A8%D7%98%20%D7%94%D7%93%D7%A8%20%D7%99%D7%95%D7%A1%D7%A3%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91" target="_blank" rel="noopener" style="color:inherit;font-weight:600;display:inline-block;padding-block:6px">הדר יוסף, תל אביב (מפה)</a></div></div></section>
+<section class="facts band" aria-label="פרטי החוג"><div class="in"><div>יום שישי<div class="big">1 בינואר 2027</div></div><div>מתחילות בשעה<div class="big">14:00</div></div><div>מחיר למשתתפת<div class="big">10 ש״ח</div></div><div>איפה? בדשא של<div class="big">בית פרנקפורט</div><a href="https://www.google.com/maps/search/?api=1&amp;query=%D7%91%D7%99%D7%AA%20%D7%A4%D7%A8%D7%A0%D7%A7%D7%A4%D7%95%D7%A8%D7%98%20%D7%94%D7%93%D7%A8%20%D7%99%D7%95%D7%A1%D7%A3%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91" target="_blank" rel="noopener" style="color:inherit;font-weight:600;display:inline-block;padding-block:6px">הדר יוסף, תל אביב (מפה)</a></div></div></section>
 <section class="reg band" id="signup"><div class="in two top"><form id="f" novalidate><h2>הרשמה</h2>
 <label>שם הילדה (או הילדות)<input id="kid" autocomplete="off"></label>
 <div class="pair"><label>גיל<input id="age" inputmode="numeric" autocomplete="off"></label><label>שם ההורה<input id="parent" autocomplete="name"></label></div>
@@ -51,6 +52,7 @@ input,select{font:17px Assistant,Arial,sans-serif;width:100%;min-height:48px;pad
 <div class="row"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">לשלוח בוואטסאפ</a><button type="button" class="btn alt" id="cp">להעתיק את ההודעה</button></div>
 <p class="err" id="msg" role="status"></p></form>
 <div class="col"><h2>איך נרשמים</h2><p>ממלאים את הפרטים, לוחצים על הכפתור ושולחים את ההודעה שנפתחת בוואטסאפ. אפשר גם לכתוב ישירות למספר <bdi>050-793-4695</bdi>. ההרשמה תקפה אחרי שקיבלתם תשובה. הפרטים לא נשמרים בדף.</p>
+<div class="pay" id="pay"><h3>תשלום בביט או בפייבוקס</h3><p>10 ש״ח לכל משתתפת, למספר:</p><div class="big num" dir="ltr">050-793-4695</div><button type="button" class="btn" id="cn">להעתיק את המספר</button><p>פותחים את ביט או פייבוקס, בוחרים העברה, מדביקים את המספר וכותבים בהערה את שם הילדה.</p><p id="pm" role="status"></p></div>
 <h3>מה להביא</h3><ul><li>בגדים נוחים שאפשר להתמתח בהם</li><li>מזרן או מגבת גדולה</li><li>בקבוק מים</li><li>גומייה לשיער ארוך</li></ul></div></div></section>
 <section class="play band" id="try"><div class="in two"><div class="stage"><svg id="fig" viewBox="0 0 300 236" role="img" aria-label="הדגמת התרגיל"></svg></div>
 <div class="col"><h2>טעימה מהחוג</h2><div class="steps" id="steps"></div><div><h3 id="nm"></h3><p id="how" style="min-height:3.1em"></p></div>
@@ -108,6 +110,7 @@ $('steps').innerHTML=EX.map(e=>`<button>${e.t}</button>`).join('');
 $('go').onclick=()=>{if(done){i=0;left=LEN;done=false}on=!on;if(on){if(left==LEN)ph=0;last=performance.now();requestAnimationFrame(tick)}sound();ui()};
 $('mus').onclick=()=>{music=!music;sound();ui()};
 ph=Math.PI;pose();ui();
+$('cn').onclick=async()=>{try{await navigator.clipboard.writeText('0507934695');$('pm').textContent='המספר הועתק.'}catch(e){$('pm').textContent='לא הצלחנו להעתיק. לחצו לחיצה ארוכה על המספר.'}};
 // sign-up and sharing
 const val=k=>$(k).value.trim(),wa=(t,p='')=>`https://wa.me/${p}?text=${encodeURIComponent(t)}`;
 const text=()=>['היי, אשמח לרשום לחוג הגמישות של אן ועומר ביום שישי 1.1.2027 בשעה 14:00','שם: '+val('kid'),val('age')&&'גיל: '+val('age'),'הורה: '+val('parent'),'אשמח לאישור שהמקום שמור'].filter(Boolean).join('\n');
@@ -117,7 +120,7 @@ const ok=()=>{const m=['kid','parent'].find(k=>!val(k));$('msg').textContent=m?(
 $('wa').onclick=e=>{upd();if(!ok())e.preventDefault();else $('msg').textContent='נשאר רק ללחוץ על שליחה בוואטסאפ.'};
 const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='ההודעה הועתקה.'}catch(e){el.textContent=t}};
 $('cp').onclick=()=>ok()&&copy(text(),$('msg'));
-const inv='חוג הגמישות של אן ועומר, לבנות!\nיום שישי, 1.1.2027, בשעה 14:00\nבדשא בבית פרנקפורט, הדר יוסף, תל אביב\nמותחות, זזות עם מוזיקה ולומדות תרגיל גמישות\n10 ש״ח למשתתפת'+(URL_?'\nפרטים והרשמה: '+URL_:'');
+const inv='חוג הגמישות של אן ועומר, לבנות!\nיום שישי, 1.1.2027, בשעה 14:00\nבדשא בבית פרנקפורט, הדר יוסף, תל אביב\nמותחות, זזות עם מוזיקה ולומדות תרגיל גמישות\n10 ש״ח למשתתפת, אפשר בביט או בפייבוקס'+(URL_?'\nפרטים והרשמה: '+URL_:'');
 $('sw').href=wa(inv);$('sc').onclick=()=>copy(inv,$('sm'));
 }</script>
 
